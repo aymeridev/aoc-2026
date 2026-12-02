@@ -18,9 +18,10 @@ namespace {
         for (const int id : ids) ids_map[id]++;
         int value = 1; // one by default to be multiplied
         for (int i = 0; i < 3; ++i) {
-            int current_max_index = 0;
-            for (int j = 1; j < unique_ids.size(); ++j) {
+            std::size_t current_max_index = 0;
+            for (std::size_t j = 1; j < unique_ids.size(); ++j) {
                 const int max_value = ids_map[unique_ids[current_max_index]];
+                // ReSharper disable once CppTooWideScopeInitStatement
                 const int j_value = ids_map[unique_ids[j]];
                 if ((most_common && j_value > max_value)
                     || (!most_common && j_value < max_value)) {
@@ -28,14 +29,14 @@ namespace {
                 }
             }
             value *= unique_ids[current_max_index];
-            unique_ids.erase(unique_ids.begin() + current_max_index);
+            unique_ids.erase(unique_ids.begin() + static_cast<int>(current_max_index));
         }
         return value;
     }
 }
 
 int main() {
-    const std::vector ids = read_lines<int>(INPUT_FILE);
+    const std::vector ids = read_int(INPUT_FILE);
     std::cout << "part 1: " << run(true, ids) << '\n';
     std::cout << "part 2: " << run(false, ids) << '\n';
 
