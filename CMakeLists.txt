@@ -22,5 +22,6 @@ function(add_day n)
 endfunction()
 
 add_day(1)
+add_day(2)
 
 target_include_directories(utils INTERFACE src)
