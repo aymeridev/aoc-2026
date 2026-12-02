@@ -2,12 +2,10 @@
 #include <vector>
 #include <algorithm>
 #include <unordered_map>
-#include "../io_utils.hpp"
+#include "io_utils.hpp"
 
 namespace {
-    int run(const bool most_common) {
-        std::vector ids = read_lines<int>(INPUT_FILE);
-
+    int run(const bool most_common, const std::vector<int> &ids) {
         auto unique_ids = std::vector(ids);
 
         std::ranges::sort(unique_ids);
@@ -37,8 +35,9 @@ namespace {
 }
 
 int main() {
-    std::cout << "part 1: " << run(true) << '\n';
-    std::cout << "part 2: " << run(false) << '\n';
+    const std::vector ids = read_lines<int>(INPUT_FILE);
+    std::cout << "part 1: " << run(true, ids) << '\n';
+    std::cout << "part 2: " << run(false, ids) << '\n';
 
     return EXIT_SUCCESS;
 }

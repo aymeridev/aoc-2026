@@ -8,12 +8,19 @@ set(CMAKE_CXX_STANDARD 20)
 add_library(utils INTERFACE
         src/io_utils.hpp)
 
-add_executable(day_1
-        src/day_1/day_1.cpp
-        src/day_1/input.txt
-)
 
-target_compile_definitions(day_1 PRIVATE
-        INPUT_FILE="${CMAKE_CURRENT_SOURCE_DIR}/src/day_1/input.txt")
+function(add_day n)
+    add_executable(day_${n}
+            src/day_${n}/day_${n}.cpp)
 
-target_link_libraries(day_1 PRIVATE utils)
+    target_link_libraries(day_${n} PRIVATE utils)
+
+    target_compile_options(day_${n} PRIVATE -Wall -Wextra -Wpedantic)
+
+    target_compile_definitions(day_${n} PRIVATE
+            INPUT_FILE="${CMAKE_CURRENT_SOURCE_DIR}/src/day_${n}/input.txt")
+endfunction()
+
+add_day(1)
+
+target_include_directories(utils INTERFACE src)
