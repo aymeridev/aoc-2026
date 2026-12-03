@@ -31,6 +31,7 @@ inline std::vector<int> read_int(const std::filesystem::path& path) {
     for (auto&& line : read_lines(path)) {
         int value {};
         const char* end = line.data() + line.size();
+        // ReSharper disable once CppTooWideScopeInitStatement
         auto [ptr, ec] = std::from_chars(line.data(), end, value);
         if (ec != std::errc() || ptr != end) throw std::invalid_argument(line);
         values.push_back(value);
