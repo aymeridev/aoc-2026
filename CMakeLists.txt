@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.24)
 project(aoc_2026
         LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 
 add_library(utils INTERFACE
         src/io_utils.hpp)
@@ -24,5 +24,6 @@ endfunction()
 add_day(1)
 add_day(2)
 add_day(3)
+add_day(4)
 
 target_include_directories(utils INTERFACE src)
