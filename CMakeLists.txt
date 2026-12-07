@@ -27,5 +27,6 @@ add_day(3)
 add_day(4)
 add_day(5)
 add_day(6)
+add_day(7)
 
 target_include_directories(utils INTERFACE src)
